@@ -1,0 +1,1683 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NatureScape — Ontdek de Natuur</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  /* =============================================
+     KLEURENTHEORIE: Analoge kleuren (groen + teal + amber)
+     Primair: #2D6A4F (donkergroen)
+     Secundair: #1B4332 (diepgroen)
+     Accent: #D4A017 (amber/goud - complementair)
+     Neutraal: #F8F5EE (warm wit)
+     ============================================= */
+
+  :root {
+    --primary: #2D6A4F;
+    --primary-dark: #1B4332;
+    --primary-light: #52B788;
+    --accent: #D4A017;
+    --accent-light: #F0C040;
+    --neutral-bg: #F8F5EE;
+    --neutral-card: #FFFFFF;
+    --neutral-text: #1A1A1A;
+    --neutral-muted: #6B7280;
+    --teal: #40916C;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--neutral-bg);
+    color: var(--neutral-text);
+    overflow-x: hidden;
+  }
+
+  /* ---- NAVIGATIE (Material Design App Bar) ---- */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    background: var(--primary-dark);
+    z-index: 1000;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    padding: 0 32px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    color: #fff;
+    font-size: 22px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-right: auto;
+    cursor: pointer;
+  }
+
+  /* Zelfgetekend SVG logo-blad */
+  .nav-logo svg { width: 28px; height: 28px; }
+
+  .nav-links {
+    display: flex;
+    gap: 8px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-size: 15px;
+    font-weight: 500;
+    transition: background 0.2s, color 0.2s;
+    cursor: pointer;
+  }
+
+  .nav-links a:hover,
+  .nav-links a.active {
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+  }
+
+  /* ---- PAGINA SYSTEEM ---- */
+  .page {
+    display: none;
+    min-height: 100vh;
+    padding-top: 64px;
+    animation: fadeIn 0.4s ease;
+  }
+
+  .page.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ============================================
+     PAGINA 1: HOME
+     ============================================ */
+  .hero {
+    position: relative;
+    height: calc(100vh - 64px);
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 60%, var(--teal) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  /* Zelfgetekende achtergrond: SVG berglandschap */
+  .hero-bg-svg {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative;
+    text-align: center;
+    color: #fff;
+    padding: 32px;
+    z-index: 2;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: var(--accent);
+    color: #1A1A1A;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(40px, 7vw, 72px);
+    line-height: 1.1;
+    margin-bottom: 20px;
+    text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+  }
+
+  .hero-subtitle {
+    font-size: 18px;
+    opacity: 0.85;
+    max-width: 520px;
+    margin: 0 auto 36px;
+    line-height: 1.6;
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  /* Material Design knoppen */
+  .btn-primary {
+    background: var(--accent);
+    color: #1A1A1A;
+    border: none;
+    padding: 14px 32px;
+    border-radius: 4px;
+    font-size: 15px;
+    font-weight: 500;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+    transition: transform 0.15s, box-shadow 0.15s;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: #fff;
+    border: 2px solid rgba(255,255,255,0.7);
+    padding: 12px 32px;
+    border-radius: 4px;
+    font-size: 15px;
+    font-weight: 500;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .btn-outline:hover {
+    background: rgba(255,255,255,0.1);
+    border-color: #fff;
+  }
+
+  /* Scroll indicator */
+  .scroll-indicator {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: bounce 2s infinite;
+    color: rgba(255,255,255,0.6);
+    font-size: 13px;
+    text-align: center;
+    z-index: 2;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50%       { transform: translateX(-50%) translateY(8px); }
+  }
+
+  /* Features sectie */
+  .section {
+    padding: 80px 32px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 44px);
+    color: var(--primary-dark);
+    margin-bottom: 16px;
+    line-height: 1.2;
+  }
+
+  .section-sub {
+    color: var(--neutral-muted);
+    font-size: 17px;
+    max-width: 560px;
+    line-height: 1.7;
+    margin-bottom: 48px;
+  }
+
+  /* Material Design Cards */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+
+  .card {
+    background: var(--neutral-card);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.1), 0 2px 8px rgba(0,0,0,0.05);
+    transition: box-shadow 0.2s, transform 0.2s;
+    cursor: pointer;
+  }
+
+  .card:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15), 0 8px 24px rgba(0,0,0,0.1);
+    transform: translateY(-4px);
+  }
+
+  .card-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    background: var(--primary-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .card-img svg { width: 100%; height: 100%; }
+
+  .card-body {
+    padding: 20px;
+  }
+
+  .card-tag {
+    display: inline-block;
+    background: #E8F5E9;
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--primary-dark);
+    margin-bottom: 8px;
+  }
+
+  .card-text {
+    color: var(--neutral-muted);
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+
+  .card-link {
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    padding: 0;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .card-link:hover { color: var(--accent); }
+
+  /* Stats balk */
+  .stats-bar {
+    background: var(--primary-dark);
+    padding: 48px 32px;
+    color: #fff;
+  }
+
+  .stats-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 32px;
+    text-align: center;
+  }
+
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    color: var(--accent-light);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 14px;
+    opacity: 0.7;
+    margin-top: 8px;
+  }
+
+  /* ============================================
+     PAGINA 2: ONTDEKKEN
+     ============================================ */
+  .discover-hero {
+    background: var(--primary);
+    padding: 64px 32px 80px;
+    text-align: center;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .discover-hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 52px);
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .discover-hero-sub {
+    font-size: 17px;
+    opacity: 0.8;
+    max-width: 500px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Decoratieve achtergrond cirkels */
+  .discover-hero::before {
+    content: '';
+    position: absolute;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+    top: -100px; right: -100px;
+  }
+
+  .discover-hero::after {
+    content: '';
+    position: absolute;
+    width: 250px; height: 250px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+    bottom: -80px; left: -60px;
+  }
+
+  /* Filter chips (Material Design) */
+  .filter-section {
+    padding: 32px;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .filter-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--neutral-muted);
+    margin-right: 4px;
+  }
+
+  .chip {
+    padding: 8px 18px;
+    border-radius: 20px;
+    border: 1.5px solid #ccc;
+    background: #fff;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+    color: var(--neutral-text);
+  }
+
+  .chip.active, .chip:hover {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+
+  /* Masonry-achtig raster */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    padding: 0 32px 64px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .gallery-card {
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    transition: box-shadow 0.2s, transform 0.2s;
+    cursor: pointer;
+  }
+
+  .gallery-card:hover {
+    box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+    transform: translateY(-3px);
+  }
+
+  .gallery-img {
+    height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .gallery-img svg { width: 100%; height: 100%; }
+
+  .gallery-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 50%);
+    display: flex;
+    align-items: flex-end;
+    padding: 16px;
+  }
+
+  .gallery-location {
+    color: #fff;
+    font-size: 13px;
+    opacity: 0.85;
+  }
+
+  .gallery-body { padding: 16px 20px 20px; }
+
+  .gallery-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    color: var(--primary-dark);
+    margin-bottom: 6px;
+  }
+
+  .gallery-meta {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 13px;
+    color: var(--neutral-muted);
+  }
+
+  .difficulty {
+    display: flex;
+    gap: 3px;
+  }
+
+  .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+  }
+
+  .dot.filled { background: var(--primary); }
+  .dot.empty  { background: #ddd; }
+
+  /* ============================================
+     PAGINA 3: CONTACT
+     ============================================ */
+  .contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    min-height: calc(100vh - 64px);
+  }
+
+  .contact-left {
+    background: var(--primary-dark);
+    padding: 64px 48px;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .contact-tagline {
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.6;
+    margin-bottom: 16px;
+  }
+
+  .contact-left-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 3vw, 44px);
+    line-height: 1.2;
+    margin-bottom: 20px;
+  }
+
+  .contact-left-text {
+    opacity: 0.75;
+    font-size: 16px;
+    line-height: 1.7;
+    margin-bottom: 40px;
+  }
+
+  .contact-info-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .contact-icon {
+    width: 40px; height: 40px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .contact-info-label { font-size: 12px; opacity: 0.6; margin-bottom: 2px; }
+  .contact-info-value { font-size: 15px; font-weight: 500; }
+
+  /* Zelfgetekend decoratief element: bladpatroon */
+  .leaf-decoration {
+    margin-top: 40px;
+    opacity: 0.15;
+  }
+
+  .contact-right {
+    background: var(--neutral-bg);
+    padding: 64px 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .contact-form-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: var(--primary-dark);
+    margin-bottom: 8px;
+  }
+
+  .contact-form-sub {
+    color: var(--neutral-muted);
+    font-size: 15px;
+    margin-bottom: 32px;
+  }
+
+  /* Material Design Text Fields */
+  .form-group { margin-bottom: 24px; }
+
+  .form-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--primary-dark);
+    margin-bottom: 8px;
+    letter-spacing: 0.3px;
+  }
+
+  .form-input, .form-select, .form-textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1.5px solid #D1D5DB;
+    border-radius: 4px;
+    font-size: 15px;
+    font-family: 'DM Sans', sans-serif;
+    background: #fff;
+    color: var(--neutral-text);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+  }
+
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(45,106,79,0.15);
+  }
+
+  .form-textarea { resize: vertical; min-height: 120px; }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .submit-btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 14px 40px;
+    border-radius: 4px;
+    font-size: 15px;
+    font-weight: 500;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    width: 100%;
+  }
+
+  .submit-btn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-1px);
+  }
+
+  /* Success melding */
+  .success-msg {
+    display: none;
+    background: #E8F5E9;
+    border: 1.5px solid var(--primary-light);
+    border-radius: 8px;
+    padding: 20px 24px;
+    color: var(--primary-dark);
+    font-size: 15px;
+    margin-top: 16px;
+    text-align: center;
+  }
+
+  /* ============================================
+     PAGINA 4: OVER ONS
+     ============================================ */
+  .about-hero {
+    background: var(--accent);
+    padding: 64px 32px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 56px);
+    color: var(--primary-dark);
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .about-hero-sub {
+    color: var(--primary-dark);
+    opacity: 0.75;
+    font-size: 17px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Zelfgetekend element: golfpatroon */
+  .wave-svg {
+    display: block;
+    width: 100%;
+    margin-top: -1px;
+  }
+
+  .about-content {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 64px 32px;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+    margin-bottom: 80px;
+  }
+
+  .about-text-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    color: var(--primary-dark);
+    margin-bottom: 20px;
+  }
+
+  .about-text-body {
+    color: var(--neutral-muted);
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 16px;
+  }
+
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+    margin-top: 48px;
+  }
+
+  .team-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 28px 24px;
+    text-align: center;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+
+  .team-card:hover {
+    box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+    transform: translateY(-4px);
+  }
+
+  .team-avatar {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    margin: 0 auto 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: #fff;
+  }
+
+  .team-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--primary-dark);
+    margin-bottom: 6px;
+  }
+
+  .team-role {
+    color: var(--neutral-muted);
+    font-size: 13px;
+    margin-bottom: 16px;
+  }
+
+  .team-bio {
+    color: var(--neutral-muted);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  /* ---- FOOTER ---- */
+  footer {
+    background: var(--primary-dark);
+    color: rgba(255,255,255,0.7);
+    padding: 48px 32px 24px;
+    font-size: 14px;
+  }
+
+  .footer-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 40px;
+  }
+
+  .footer-brand {
+    font-family: 'Playfair Display', serif;
+    color: #fff;
+    font-size: 20px;
+    margin-bottom: 12px;
+  }
+
+  .footer-desc { line-height: 1.7; }
+
+  .footer-col-title {
+    color: #fff;
+    font-weight: 500;
+    font-size: 15px;
+    margin-bottom: 16px;
+  }
+
+  .footer-links { list-style: none; }
+
+  .footer-links li {
+    margin-bottom: 10px;
+  }
+
+  .footer-links a {
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--accent-light); }
+
+  .footer-bottom {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  /* Toast melding */
+  .toast {
+    position: fixed;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: #333;
+    color: #fff;
+    padding: 14px 24px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 500;
+    z-index: 9999;
+    transition: transform 0.3s ease;
+    white-space: nowrap;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+  }
+
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .contact-layout { grid-template-columns: 1fr; }
+    .contact-left { padding: 48px 32px; }
+    .about-grid { grid-template-columns: 1fr; gap: 32px; }
+    .footer-inner { grid-template-columns: 1fr; gap: 32px; }
+    .form-row { grid-template-columns: 1fr; }
+    .hero-buttons { flex-direction: column; align-items: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== NAVIGATIE ==================== -->
+<nav>
+  <div class="nav-logo" onclick="showPage('home')">
+    <!-- Zelfgetekend blad icoon -->
+    <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M14 3 C14 3, 24 8, 24 18 C24 23, 19 26, 14 26 C9 26, 4 23, 4 18 C4 8, 14 3, 14 3Z" fill="#52B788"/>
+      <path d="M14 3 C14 3, 14 10, 14 26" stroke="#1B4332" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M14 12 C14 12, 10 9, 6 11" stroke="#1B4332" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M14 17 C14 17, 18 14, 22 16" stroke="#1B4332" stroke-width="1.2" stroke-linecap="round"/>
+    </svg>
+    NatureScape
+  </div>
+  <ul class="nav-links">
+    <li><a id="nav-home"     class="active" onclick="showPage('home')">Home</a></li>
+    <li><a id="nav-discover"             onclick="showPage('discover')">Ontdekken</a></li>
+    <li><a id="nav-about"                onclick="showPage('about')">Over ons</a></li>
+    <li><a id="nav-contact"              onclick="showPage('contact')">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ==================== PAGINA 1: HOME ==================== -->
+<div class="page active" id="page-home">
+
+  <section class="hero">
+    <!-- Zelfgetekend SVG berglandschap op achtergrond -->
+    <svg class="hero-bg-svg" viewBox="0 0 1400 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <polygon points="0,300 200,120 400,200 600,80 800,160 1000,60 1200,140 1400,90 1400,300" fill="rgba(0,0,0,0.2)"/>
+      <polygon points="0,300 150,180 350,240 550,150 750,210 950,110 1150,180 1400,130 1400,300" fill="rgba(0,0,0,0.15)"/>
+      <!-- Bomen -->
+      <g fill="rgba(255,255,255,0.08)">
+        <polygon points="80,300 90,260 100,300"/>
+        <polygon points="90,280 100,240 110,280"/>
+        <polygon points="260,300 272,255 284,300"/>
+        <polygon points="270,275 282,230 294,275"/>
+        <polygon points="1200,300 1212,258 1224,300"/>
+        <polygon points="1210,278 1222,232 1234,278"/>
+        <polygon points="1300,300 1310,265 1320,300"/>
+      </g>
+      <!-- Wolken -->
+      <ellipse cx="300" cy="60" rx="60" ry="20" fill="rgba(255,255,255,0.07)"/>
+      <ellipse cx="340" cy="55" rx="50" ry="18" fill="rgba(255,255,255,0.07)"/>
+      <ellipse cx="1000" cy="40" rx="70" ry="22" fill="rgba(255,255,255,0.06)"/>
+    </svg>
+
+    <div class="hero-content">
+      <span class="hero-badge">✦ Verken de wereld om je heen</span>
+      <h1 class="hero-title">Ontdek de<br>schoonheid<br>van de natuur</h1>
+      <p class="hero-subtitle">Van stille bossen tot ruige bergtoppen — wij helpen je de mooiste plekken te vinden voor onvergetelijke avonturen.</p>
+      <div class="hero-buttons">
+        <button class="btn-primary" onclick="showPage('discover')">Verken bestemmingen</button>
+        <button class="btn-outline" onclick="showPage('about')">Ons verhaal</button>
+      </div>
+    </div>
+
+    <div class="scroll-indicator">
+      <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <polyline points="6 9 12 15 18 9"/>
+      </svg>
+      <div style="margin-top:4px; font-size:11px; letter-spacing:1px;">SCROLL</div>
+    </div>
+  </section>
+
+  <!-- Uitgelichte routes -->
+  <section class="section">
+    <div class="section-label">Aanbevolen</div>
+    <h2 class="section-title">Populaire routes<br>deze maand</h2>
+    <p class="section-sub">Ontdek de best beoordeelde wandelroutes, fietspaden en natuurgebieden geselecteerd door onze community.</p>
+
+    <div class="cards-grid">
+      <!-- Card 1 -->
+      <article class="card" onclick="showToast('Meer informatie over de Veluwe wordt binnenkort geladen!')">
+        <div class="card-img">
+          <!-- Zelfgetekend bos-SVG -->
+          <svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">
+            <rect width="320" height="200" fill="#2D6A4F"/>
+            <rect y="150" width="320" height="50" fill="#1B4332"/>
+            <!-- Bomen -->
+            <polygon points="30,150 50,80 70,150" fill="#1B4332"/>
+            <polygon points="40,150 60,100 80,150" fill="#40916C"/>
+            <polygon points="110,150 135,70 160,150" fill="#1B4332"/>
+            <polygon points="125,150 150,90 175,150" fill="#40916C"/>
+            <polygon points="200,150 220,85 240,150" fill="#1B4332"/>
+            <polygon points="215,150 235,105 255,150" fill="#40916C"/>
+            <polygon points="260,150 278,90 296,150" fill="#1B4332"/>
+            <!-- Zon -->
+            <circle cx="260" cy="45" r="25" fill="#D4A017" opacity="0.9"/>
+            <!-- Vogels (zelfgetekend) -->
+            <path d="M80 40 Q85 35 90 40" stroke="white" stroke-width="1.5" fill="none"/>
+            <path d="M100 30 Q106 25 112 30" stroke="white" stroke-width="1.5" fill="none"/>
+            <path d="M120 48 Q126 43 132 48" stroke="white" stroke-width="1.5" fill="none"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">Wandelen</span>
+          <h3 class="card-title">Veluwe Bosroute</h3>
+          <p class="card-text">Een prachtige tocht door het grootste bos van Nederland. Ontmoet wilde zwijnen en herten.</p>
+          <button class="card-link" onclick="event.stopPropagation(); showToast('Route toegevoegd aan je lijst!')">
+            Lees meer
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="card" onclick="showToast('Meer informatie over de Waddeneilanden wordt geladen!')">
+        <div class="card-img">
+          <!-- Zelfgetekend kust-SVG -->
+          <svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">
+            <rect width="320" height="200" fill="#1565C0"/>
+            <!-- Zee -->
+            <rect y="120" width="320" height="80" fill="#0D47A1"/>
+            <!-- Golven -->
+            <path d="M0 130 Q40 120 80 130 Q120 140 160 130 Q200 120 240 130 Q280 140 320 130" stroke="#42A5F5" stroke-width="2" fill="none"/>
+            <path d="M0 145 Q40 135 80 145 Q120 155 160 145 Q200 135 240 145 Q280 155 320 145" stroke="#42A5F5" stroke-width="1.5" fill="none" opacity="0.6"/>
+            <!-- Zand -->
+            <ellipse cx="160" cy="125" rx="200" ry="20" fill="#F4D03F" opacity="0.4"/>
+            <!-- Vuurtoren (zelfgetekend) -->
+            <rect x="140" y="60" width="40" height="65" fill="#ECEFF1"/>
+            <rect x="135" y="55" width="50" height="15" fill="#B71C1C"/>
+            <rect x="145" y="45" width="30" height="15" fill="#B71C1C"/>
+            <rect x="148" y="38" width="24" height="10" fill="#FFF9C4"/>
+            <rect x="150" y="75" width="8" height="12" fill="#90CAF9" opacity="0.8"/>
+            <rect x="162" y="75" width="8" height="12" fill="#90CAF9" opacity="0.8"/>
+            <!-- Wolken -->
+            <ellipse cx="60" cy="40" rx="35" ry="15" fill="white" opacity="0.6"/>
+            <ellipse cx="85" cy="35" rx="30" ry="13" fill="white" opacity="0.6"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">Fietsen</span>
+          <h3 class="card-title">Waddeneilanden Tour</h3>
+          <p class="card-text">Fiets langs dramatische kustlijnen en ontdek de unieke flora en fauna van de Wadden.</p>
+          <button class="card-link" onclick="event.stopPropagation(); showPage('discover')">
+            Lees meer
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="card" onclick="showToast('Meer informatie over de Hoge Veluwe wordt geladen!')">
+        <div class="card-img">
+          <!-- Zelfgetekend bloemen/veld SVG -->
+          <svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">
+            <rect width="320" height="200" fill="#E8F5E9"/>
+            <!-- Hemel -->
+            <rect width="320" height="120" fill="#B3E5FC"/>
+            <!-- Zon -->
+            <circle cx="50" cy="50" r="30" fill="#FFD54F"/>
+            <!-- Gras -->
+            <rect y="110" width="320" height="90" fill="#4CAF50"/>
+            <rect y="120" width="320" height="80" fill="#388E3C"/>
+            <!-- Bloemen (zelfgetekend) -->
+            <g>
+              <circle cx="50" cy="115" r="8" fill="#E91E63"/>
+              <circle cx="50" cy="115" r="4" fill="#FFD54F"/>
+              <rect x="49" y="115" width="2" height="15" fill="#2E7D32"/>
+            </g>
+            <g>
+              <circle cx="100" cy="112" r="9" fill="#9C27B0"/>
+              <circle cx="100" cy="112" r="4" fill="#FFD54F"/>
+              <rect x="99" y="112" width="2" height="18" fill="#2E7D32"/>
+            </g>
+            <g>
+              <circle cx="160" cy="108" r="10" fill="#FF5722"/>
+              <circle cx="160" cy="108" r="4" fill="#FFD54F"/>
+              <rect x="159" y="108" width="2" height="22" fill="#2E7D32"/>
+            </g>
+            <g>
+              <circle cx="220" cy="113" r="8" fill="#E91E63"/>
+              <circle cx="220" cy="113" r="3.5" fill="#FFD54F"/>
+              <rect x="219" y="113" width="2" height="17" fill="#2E7D32"/>
+            </g>
+            <g>
+              <circle cx="270" cy="110" r="9" fill="#9C27B0"/>
+              <circle cx="270" cy="110" r="4" fill="#FFD54F"/>
+              <rect x="269" y="110" width="2" height="20" fill="#2E7D32"/>
+            </g>
+            <!-- Grashalmen -->
+            <path d="M30 200 Q35 160 40 140" stroke="#2E7D32" stroke-width="2" fill="none"/>
+            <path d="M80 200 Q85 165 88 148" stroke="#1B5E20" stroke-width="2" fill="none"/>
+            <path d="M140 200 Q143 170 146 155" stroke="#2E7D32" stroke-width="2" fill="none"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">Wildleven</span>
+          <h3 class="card-title">Hoge Veluwe Safari</h3>
+          <p class="card-text">Spot reeën, vossen en tal van vogelsoorten in dit unieke nationaal park van Europa.</p>
+          <button class="card-link" onclick="event.stopPropagation(); showPage('contact')">
+            Boek gids
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <div class="stats-bar">
+    <div class="stats-inner">
+      <div>
+        <div class="stat-number">240+</div>
+        <div class="stat-label">Routes gedocumenteerd</div>
+      </div>
+      <div>
+        <div class="stat-number">18k</div>
+        <div class="stat-label">Community leden</div>
+      </div>
+      <div>
+        <div class="stat-number">34</div>
+        <div class="stat-label">Nationale parken</div>
+      </div>
+      <div>
+        <div class="stat-number">★ 4.9</div>
+        <div class="stat-label">Gemiddelde beoordeling</div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">NatureScape</div>
+        <p class="footer-desc">Wij verbinden mensen met de natuur door de mooiste routes, verhalen en ervaringen te delen. Ontdek meer, leef bewuster.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Navigatie</div>
+        <ul class="footer-links">
+          <li><a onclick="showPage('home')">Home</a></li>
+          <li><a onclick="showPage('discover')">Ontdekken</a></li>
+          <li><a onclick="showPage('about')">Over ons</a></li>
+          <li><a onclick="showPage('contact')">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Routes</div>
+        <ul class="footer-links">
+          <li><a onclick="showToast('Wandelroutes worden geladen...')">Wandelen</a></li>
+          <li><a onclick="showToast('Fietsroutes worden geladen...')">Fietsen</a></li>
+          <li><a onclick="showToast('Klimroutes worden geladen...')">Klimmen</a></li>
+          <li><a onclick="showToast('Kajakroutes worden geladen...')">Kajakken</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© MissPatty 2026 NatureScape — Ontworpen met ♥ voor de natuur</span>
+      <span>Privacybeleid · Cookies</span>
+    </div>
+  </footer>
+</div>
+
+<!-- ==================== PAGINA 2: ONTDEKKEN ==================== -->
+<div class="page" id="page-discover">
+
+  <div class="discover-hero">
+    <h1 class="discover-hero-title">Ontdek jouw volgende avontuur</h1>
+    <p class="discover-hero-sub">Kies een categorie en vind de perfecte route voor jouw niveau en stemming.</p>
+  </div>
+
+  <div class="filter-section">
+    <span class="filter-label">Filter:</span>
+    <button class="chip active"    onclick="filterCards(this, 'all')">Alles</button>
+    <button class="chip"           onclick="filterCards(this, 'wandelen')">Wandelen</button>
+    <button class="chip"           onclick="filterCards(this, 'fietsen')">Fietsen</button>
+    <button class="chip"           onclick="filterCards(this, 'wildleven')">Wildleven</button>
+    <button class="chip"           onclick="filterCards(this, 'water')">Water</button>
+  </div>
+
+  <div class="gallery-grid" id="gallery">
+
+    <article class="gallery-card" data-category="wandelen">
+      <div class="gallery-img">
+        <svg viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg">
+          <rect width="300" height="220" fill="#37474F"/>
+          <polygon points="0,220 80,100 160,160 220,80 300,130 300,220" fill="#263238"/>
+          <polygon points="60,220 130,130 200,175 260,100 300,145 300,220" fill="#1B4332" opacity="0.8"/>
+          <circle cx="240" cy="40" r="28" fill="#FFB300" opacity="0.9"/>
+          <ellipse cx="100" cy="35" rx="45" ry="16" fill="white" opacity="0.5"/>
+          <ellipse cx="130" cy="28" rx="38" ry="14" fill="white" opacity="0.5"/>
+        </svg>
+        <div class="gallery-overlay">
+          <span class="gallery-location">📍 Arnhem, Gelderland</span>
+        </div>
+      </div>
+      <div class="gallery-body">
+        <h3 class="gallery-title">Rheden Bergpad</h3>
+        <div class="gallery-meta">
+          <span>12 km</span>
+          <span>3–4 uur</span>
+          <div class="difficulty">
+            <div class="dot filled"></div>
+            <div class="dot filled"></div>
+            <div class="dot filled"></div>
+            <div class="dot empty"></div>
+            <div class="dot empty"></div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="gallery-card" data-category="fietsen">
+      <div class="gallery-img">
+        <svg viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg">
+          <rect width="300" height="220" fill="#1565C0"/>
+          <rect y="160" width="300" height="60" fill="#F4D03F"/>
+          <path d="M0 160 Q75 150 150 160 Q225 170 300 160" fill="#E5B800"/>
+          <circle cx="250" cy="55" r="32" fill="#FFD54F"/>
+          <ellipse cx="70" cy="45" rx="40" ry="14" fill="white" opacity="0.55"/>
+          <ellipse cx="100" cy="38" rx="35" ry="13" fill="white" opacity="0.5"/>
+          <!-- Fiets silhouet -->
+          <circle cx="115" cy="155" r="16" stroke="#1B4332" stroke-width="3" fill="none"/>
+          <circle cx="165" cy="155" r="16" stroke="#1B4332" stroke-width="3" fill="none"/>
+          <path d="M115 155 L140 130 L165 155" stroke="#1B4332" stroke-width="2.5" fill="none"/>
+          <line x1="140" y1="130" x2="140" y2="150" stroke="#1B4332" stroke-width="2.5"/>
+          <path d="M120 143 L115 155" stroke="#1B4332" stroke-width="2"/>
+        </svg>
+        <div class="gallery-overlay">
+          <span class="gallery-location">📍 Zeeland, Kust</span>
+        </div>
+      </div>
+      <div class="gallery-body">
+        <h3 class="gallery-title">Kust Fietsroute</h3>
+        <div class="gallery-meta">
+          <span>45 km</span>
+          <span>3 uur</span>
+          <div class="difficulty">
+            <div class="dot filled"></div>
+            <div class="dot filled"></div>
+            <div class="dot empty"></div>
+            <div class="dot empty"></div>
+            <div class="dot empty"></div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="gallery-card" data-category="wildleven">
+      <div class="gallery-img">
+        <svg viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg">
+          <rect width="300" height="220" fill="#4CAF50"/>
+          <rect y="140" width="300" height="80" fill="#2E7D32"/>
+          <rect width="300" height="70" fill="#B3E5FC"/>
+          <!-- Grote boom -->
+          <rect x="130" y="80" width="18" height="70" fill="#5D4037"/>
+          <circle cx="139" cy="70" r="45" fill="#388E3C"/>
+          <circle cx="120" cy="80" r="30" fill="#2E7D32"/>
+          <circle cx="158" cy="78" r="32" fill="#1B5E20"/>
+          <!-- Hert silhouet -->
+          <ellipse cx="60" cy="155" rx="18" ry="12" fill="#795548"/>
+          <rect x="54" y="140" width="5" height="18" fill="#795548"/>
+          <rect x="64" y="140" width="5" height="18" fill="#795548"/>
+          <circle cx="70" cy="138" r="8" fill="#795548"/>
+          <!-- Gewei -->
+          <path d="M66 130 Q62 120 58 115 Q56 110 60 108" stroke="#795548" stroke-width="2" fill="none"/>
+          <path d="M66 130 Q70 120 74 115 Q76 110 72 108" stroke="#795548" stroke-width="2" fill="none"/>
+        </svg>
+        <div class="gallery-overlay">
+          <span class="gallery-location">📍 Hoge Veluwe NP</span>
+        </div>
+      </div>
+      <div class="gallery-body">
+        <h3 class="gallery-title">Hertensafari</h3>
+        <div class="gallery-meta">
+          <span>8 km</span>
+          <span>2–3 uur</span>
+          <div class="difficulty">
+            <div class="dot filled"></div>
+            <div class="dot empty"></div>
+            <div class="dot empty"></div>
+            <div class="dot empty"></div>
+            <div class="dot empty"></div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="gallery-card" data-category="water">
+      <div class="gallery-img">
+        <svg viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg">
+          <rect width="300" height="220" fill="#0277BD"/>
+          <rect y="130" width="300" height="90" fill="#01579B"/>
+          <path d="M0 140 Q50 130 100 140 Q150 150 200 140 Q250 130 300 140" stroke="#29B6F6" stroke-width="2.5" fill="none"/>
+          <path d="M0 155 Q50 145 100 155 Q150 165 200 155 Q250 145 300 155" stroke="#29B6F6" stroke-width="1.5" fill="none" opacity="0.7"/>
+          <!-- Kajak (zelfgetekend) -->
+          <ellipse cx="150" cy="135" rx="55" ry="10" fill="#FF6F00"/>
+          <path d="M95 133 Q150 118 205 133" stroke="#E65100" stroke-width="2" fill="none"/>
+          <!-- Peddel -->
+          <line x1="120" y1="118" x2="180" y2="118" stroke="#5D4037" stroke-width="3"/>
+          <ellipse cx="118" cy="116" rx="10" ry="5" fill="#4E342E"/>
+          <ellipse cx="182" cy="116" rx="10" ry="5" fill="#4E342E"/>
+          <!-- Figuur -->
+          <circle cx="150" cy="125" r="7" fill="#FFB74D"/>
+          <!-- Bergen op achtergrond -->
+          <polygon points="0,140 60,80 120,140" fill="rgba(255,255,255,0.1)"/>
+          <polygon points="150,140 220,70 290,140" fill="rgba(255,255,255,0.08)"/>
+        </svg>
+        <div class="gallery-overlay">
+          <span class="gallery-location">📍 Friesland, Meren</span>
+        </div>
+      </div>
+      <div class="gallery-body">
+        <h3 class="gallery-title">Friese Merenroute</h3>
+        <div class="gallery-meta">
+          <span>22 km</span>
+          <span>4 uur</span>
+          <div class="difficulty">
+            <div class="dot filled"></div>
+            <div class="dot filled"></div>
+            <div class="dot filled"></div>
+            <div class="dot filled"></div>
+            <div class="dot empty"></div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="gallery-card" data-category="wandelen">
+      <div class="gallery-img">
+        <svg viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg">
+          <rect width="300" height="220" fill="#E8EAF6"/>
+          <rect y="150" width="300" height="70" fill="#C5CAE9"/>
+          <!-- Herfst bomen -->
+          <rect x="40" y="100" width="15" height="55" fill="#6D4C41"/>
+          <circle cx="47" cy="90" r="38" fill="#FF8F00" opacity="0.9"/>
+          <circle cx="35" cy="95" r="25" fill="#E65100" opacity="0.85"/>
+          <rect x="150" y="95" width="14" height="60" fill="#6D4C41"/>
+          <circle cx="157" cy="82" r="42" fill="#FFB300" opacity="0.9"/>
+          <circle cx="170" cy="90" r="28" fill="#F57F17" opacity="0.8"/>
+          <rect x="240" y="105" width="13" height="50" fill="#6D4C41"/>
+          <circle cx="246" cy="95" r="32" fill="#BF360C" opacity="0.9"/>
+          <!-- Pad -->
+          <path d="M120 220 Q150 185 180 220" fill="#D7CCC8"/>
+          <!-- Gevallen bladeren -->
+          <ellipse cx="100" cy="158" rx="6" ry="3" fill="#FF6F00" opacity="0.7" transform="rotate(-20,100,158)"/>
+          <ellipse cx="200" cy="162" rx="5" ry="2.5" fill="#E65100" opacity="0.7" transform="rotate(15,200,162)"/>
+          <ellipse cx="145" cy="155" rx="5" ry="2.5" fill="#FFB300" opacity="0.7" transform="rotate(-10,145,155)"/>
+        </svg>
+        <div class="gallery-overlay">
+          <span class="gallery-location">📍 Utrecht, Heuvelrug</span>
+        </div>
+      </div>
+      <div class="gallery-body">
+        <h3 class="gallery-title">Utrechtse Heuvelrug</h3>
+        <div class="gallery-meta">
+          <span>18 km</span>
+          <span>5 uur</span>
+          <div class="difficulty">
+            <div class="dot filled"></div>
+            <div class="dot filled"></div>
+            <div class="dot filled"></div>
+            <div class="dot empty"></div>
+            <div class="dot empty"></div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="gallery-card" data-category="wildleven">
+      <div class="gallery-img">
+        <svg viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg">
+          <rect width="300" height="220" fill="#E3F2FD"/>
+          <rect y="160" width="300" height="60" fill="#B2DFDB"/>
+          <!-- Water reflectie -->
+          <rect y="155" width="300" height="30" fill="#80DEEA" opacity="0.5"/>
+          <!-- Flamingo (zelfgetekend) -->
+          <g>
+            <!-- Lichaam -->
+            <ellipse cx="140" cy="130" rx="22" ry="16" fill="#F48FB1"/>
+            <!-- Nek -->
+            <path d="M148 118 Q160 105 158 92 Q156 82 150 78" stroke="#F06292" stroke-width="8" stroke-linecap="round" fill="none"/>
+            <!-- Kop -->
+            <circle cx="149" cy="75" r="10" fill="#F48FB1"/>
+            <!-- Snavel -->
+            <path d="M155 75 Q165 76 163 79" stroke="#E91E63" stroke-width="3" stroke-linecap="round" fill="none"/>
+            <!-- Poten -->
+            <line x1="132" y1="144" x2="128" y2="168" stroke="#E91E63" stroke-width="3"/>
+            <line x1="148" y1="144" x2="150" y2="168" stroke="#E91E63" stroke-width="3"/>
+            <path d="M122 168 L128 168 L132 172" stroke="#E91E63" stroke-width="2" fill="none"/>
+            <path d="M144 168 L150 168 L154 172" stroke="#E91E63" stroke-width="2" fill="none"/>
+          </g>
+          <!-- Tweede flamingo -->
+          <g opacity="0.7">
+            <ellipse cx="190" cy="135" rx="18" ry="13" fill="#F8BBD9"/>
+            <path d="M196 125 Q206 113 202 100 Q200 92 195 88" stroke="#F48FB1" stroke-width="6" stroke-linecap="round" fill="none"/>
+            <circle cx="194" cy="85" r="8" fill="#F8BBD9"/>
+            <line x1="184" y1="147" x2="181" y2="168" stroke="#F06292" stroke-width="2.5"/>
+            <line x1="196" y1="147" x2="197" y2="168" stroke="#F06292" stroke-width="2.5"/>
+          </g>
+          <!-- Riet -->
+          <line x1="70" y1="220" x2="75" y2="140" stroke="#8BC34A" stroke-width="2.5"/>
+          <ellipse cx="75" cy="138" rx="5" ry="10" fill="#795548"/>
+          <line x1="85" y1="220" x2="88" y2="150" stroke="#8BC34A" stroke-width="2"/>
+          <ellipse cx="88" cy="148" rx="4" ry="8" fill="#795548"/>
+          <line x1="240" y1="220" x2="238" y2="145" stroke="#8BC34A" stroke-width="2.5"/>
+          <ellipse cx="238" cy="143" rx="5" ry="10" fill="#795548"/>
+        </svg>
+        <div class="gallery-overlay">
+          <span class="gallery-location">📍 Texel, Wadden</span>
+        </div>
+      </div>
+      <div class="gallery-body">
+        <h3 class="gallery-title">Vogelspotten Texel</h3>
+        <div class="gallery-meta">
+          <span>6 km</span>
+          <span>2 uur</span>
+          <div class="difficulty">
+            <div class="dot filled"></div>
+            <div class="dot empty"></div>
+            <div class="dot empty"></div>
+            <div class="dot empty"></div>
+            <div class="dot empty"></div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+  </div>
+
+  <footer>
+    <div class="footer-bottom" style="max-width:1100px; margin:0 auto; padding:24px 0; border-top: 1px solid rgba(255,255,255,0.1);">
+      <span>© 2026 MissPatty NatureScape</span>
+      <a style="color:rgba(255,255,255,0.6); cursor:pointer;" onclick="showPage('home')">Terug naar home</a>
+    </div>
+  </footer>
+</div>
+
+<!-- ==================== PAGINA 3: OVER ONS ==================== -->
+<div class="page" id="page-about">
+
+  <div class="about-hero">
+    <h1 class="about-hero-title">Ons verhaal</h1>
+    <p class="about-hero-sub">Hoe een passie voor natuur uitgroeide tot een platform voor duizenden avonturiers</p>
+    <!-- Zelfgetekende golfvorm -->
+    <svg class="wave-svg" viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M0,30 Q180,0 360,30 Q540,60 720,30 Q900,0 1080,30 Q1260,60 1440,30 L1440,60 L0,60 Z" fill="#F8F5EE"/>
+    </svg>
+  </div>
+
+  <div class="about-content">
+
+    <div class="about-grid">
+      <div>
+        <h2 class="about-text-title">Het begon met één wandeling</h2>
+        <p class="about-text-body">In 2019 maakten twee vrienden een verloren tocht door de Veluwe, zonder navigatie, verkeerde informatie en een lege telefoonaccu. Dat frustrerende avontuur werd de inspiratie voor NatureScape.</p>
+        <p class="about-text-body">Wij geloven dat iedereen de natuur moet kunnen ontdekken — ongeacht ervaring, leeftijd of conditie. Onze routes zijn nauwkeurig gedocumenteerd, gefotografeerd en beoordeeld door echte wandelaars en fietsers.</p>
+        <button class="btn-primary" style="margin-top:8px;" onclick="showPage('contact')">Contact</button>
+      </div>
+
+      <!-- Zelfgetekende illustratie: kompas -->
+      <div style="display:flex; justify-content:center; align-items:center;">
+        <svg viewBox="0 0 280 280" width="280" height="280" xmlns="http://www.w3.org/2000/svg">
+          <!-- Buitenring -->
+          <circle cx="140" cy="140" r="130" fill="none" stroke="#2D6A4F" stroke-width="3"/>
+          <circle cx="140" cy="140" r="120" fill="#F8F5EE"/>
+          <circle cx="140" cy="140" r="118" fill="none" stroke="#D4A017" stroke-width="1.5"/>
+          <!-- Graden markeringen -->
+          <g stroke="#2D6A4F" stroke-width="1.5">
+            <line x1="140" y1="22" x2="140" y2="35"/>
+            <line x1="140" y1="245" x2="140" y2="258"/>
+            <line x1="22" y1="140" x2="35" y2="140"/>
+            <line x1="245" y1="140" x2="258" y2="140"/>
+          </g>
+          <g stroke="#2D6A4F" stroke-width="0.8" opacity="0.5">
+            <line x1="140" y1="22" x2="140" y2="28" transform="rotate(45 140 140)"/>
+            <line x1="140" y1="22" x2="140" y2="28" transform="rotate(90 140 140)"/>
+            <line x1="140" y1="22" x2="140" y2="28" transform="rotate(135 140 140)"/>
+            <line x1="140" y1="22" x2="140" y2="28" transform="rotate(180 140 140)"/>
+            <line x1="140" y1="22" x2="140" y2="28" transform="rotate(225 140 140)"/>
+            <line x1="140" y1="22" x2="140" y2="28" transform="rotate(270 140 140)"/>
+            <line x1="140" y1="22" x2="140" y2="28" transform="rotate(315 140 140)"/>
+          </g>
+          <!-- N O Z W labels -->
+          <text x="136" y="16" font-family="Playfair Display, serif" font-size="16" font-weight="700" fill="#1B4332">N</text>
+          <text x="136" y="272" font-family="Playfair Display, serif" font-size="16" font-weight="700" fill="#1B4332">Z</text>
+          <text x="8" y="145" font-family="Playfair Display, serif" font-size="16" font-weight="700" fill="#1B4332">W</text>
+          <text x="261" y="145" font-family="Playfair Display, serif" font-size="16" font-weight="700" fill="#1B4332">O</text>
+          <!-- Kompasnaald -->
+          <polygon points="140,50 133,140 140,155 147,140" fill="#B71C1C"/>
+          <polygon points="140,230 133,140 140,125 147,140" fill="#424242"/>
+          <!-- Middelpunt -->
+          <circle cx="140" cy="140" r="10" fill="#1B4332"/>
+          <circle cx="140" cy="140" r="5" fill="#D4A017"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Team -->
+    <div style="text-align:center; margin-bottom:32px;">
+      <div class="section-label">Het team</div>
+      <h2 class="section-title">De mensen achter NatureScape</h2>
+    </div>
+
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-avatar" style="background: var(--primary);">S</div>
+        <div class="team-name">Sarita Groenhoven</div>
+        <div class="team-role">Oprichtster & Routespecialist</div>
+        <div class="team-bio">Sarita heeft meer dan 3.000 km door de Nederlandse natuur gewandeld en elke route persoonlijk uitgestippeld.</div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" style="background: #1565C0;">M</div>
+        <div class="team-name">Marcus van Hooft</div>
+        <div class="team-role">Fotograaf & Contentmaker</div>
+        <div class="team-bio">De schitterende foto's op ons platform komen van Marcus, die altijd zijn camera meeneemt op elke expeditie.</div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" style="background: var(--accent); color: #1A1A1A;">L</div>
+        <div class="team-name">Lena Bergers</div>
+        <div class="team-role">Community Manager</div>
+        <div class="team-bio">Lena houdt onze community van 18.000+ leden actief en zorgt dat elke route up-to-date blijft.</div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" style="background: var(--teal);">R</div>
+        <div class="team-name">Mave Patish</div>
+        <div class="team-role">Techniek & Kaarten</div>
+        <div class="team-bio">Mave bouwt de interactieve kaarten en zet de routedata om in prachtige visualisaties.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <div class="footer-bottom" style="max-width:1100px; margin:0 auto; padding:24px 0; border-top: 1px solid rgba(255,255,255,0.1);">
+      <span>© 2026 MissPatty NatureScape</span>
+      <a style="color:rgba(255,255,255,0.6); cursor:pointer;" onclick="showPage('contact')">Neem contact op →</a>
+    </div>
+  </footer>
+</div>
+
+<!-- ==================== PAGINA 4: CONTACT ==================== -->
+<div class="page" id="page-contact">
+
+  <div class="contact-layout">
+
+    <div class="contact-left">
+      <p class="contact-tagline">Kom in contact</p>
+      <h1 class="contact-left-title">We horen<br>graag van je</h1>
+      <p class="contact-left-text">Heb je een vraag over een route, wil je je eigen avontuur delen, of ben je geïnteresseerd in een samenwerking? Stuur ons een bericht.</p>
+
+      <div class="contact-info-item">
+        <div class="contact-icon">
+          <svg width="20" height="20" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>
+          </svg>
+        </div>
+        <div>
+          <div class="contact-info-label">Locatie</div>
+          <div class="contact-info-value">Zaandam, Nederland</div>
+        </div>
+      </div>
+
+      <div class="contact-info-item">
+        <div class="contact-icon">
+          <svg width="20" height="20" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+          </svg>
+        </div>
+        <div>
+          <div class="contact-info-label">E-mail</div>
+          <div class="contact-info-value">info@naturescape.nl</div>
+        </div>
+      </div>
+
+      <div class="contact-info-item">
+        <div class="contact-icon">
+          <svg width="20" height="20" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.64A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92v2z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="contact-info-label">Telefoon</div>
+          <div class="contact-info-value">+31 75 123 4567</div>
+        </div>
+      </div>
+
+      <!-- Zelfgetekend bladpatroon als decoratie -->
+      <div class="leaf-decoration">
+        <svg viewBox="0 0 200 80" xmlns="http://www.w3.org/2000/svg" width="200">
+          <path d="M10 60 C10 60, 40 20, 80 30 C120 40, 130 10, 160 20 C190 30, 195 60, 195 60" stroke="white" stroke-width="1.5" fill="none"/>
+          <path d="M10 70 C10 70, 50 40, 90 48 C130 56, 140 25, 175 35" stroke="white" stroke-width="1" fill="none" opacity="0.6"/>
+          <!-- Kleine blaadjes -->
+          <path d="M40 38 C40 38, 55 25, 60 35" fill="white"/>
+          <path d="M90 32 C90 32, 105 20, 108 30" fill="white"/>
+          <path d="M140 18 C140 18, 155 8, 157 18" fill="white"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="contact-right">
+      <h2 class="contact-form-title">Stuur ons een bericht</h2>
+      <p class="contact-form-sub">We reageren binnen 24 uur op je bericht.</p>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Voornaam</label>
+          <input type="text" class="form-input" placeholder="jouw naam" style="font-style: italic;">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Achternaam</label>
+          <input type="text" class="form-input" placeholder="jouw achternaam" style="font-style: italic;">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">E-mailadres</label>
+        <input type="email" class="form-input" placeholder="jouw e-mail" style="font-style: italic;">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Onderwerp</label>
+        <select class="form-select">
+          <option value="">— Kies een onderwerp —</option>
+          <option>Vraag over een route</option>
+          <option>Route toevoegen</option>
+          <option>Samenwerking</option>
+          <option>Technisch probleem</option>
+          <option>Anders</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Bericht</label>
+        <textarea class="form-textarea" placeholder="Schrijf hier jouw bericht..." style="font-style: italic;"></textarea>
+      </div>
+
+      <button class="submit-btn" onclick="submitForm()">Verstuur bericht</button>
+
+      <div class="success-msg" id="success-msg">
+        ✓ Je bericht is verzonden! We nemen zo snel mogelijk contact met je op.
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- Toast melding -->
+<div class="toast" id="toast"></div>
+
+<script>
+  // ---- Paginanavigatie ----
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    document.getElementById('page-' + id).classList.add('active');
+    document.getElementById('nav-' + id).classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  // ---- Filter voor Ontdekken pagina ----
+  function filterCards(btn, category) {
+    document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+
+    document.querySelectorAll('.gallery-card').forEach(card => {
+      if (category === 'all' || card.dataset.category === category) {
+        card.style.display = '';
+        card.style.animation = 'fadeIn 0.3s ease';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+
+  // ---- Contact formulier ----
+  function submitForm() {
+    const msg = document.getElementById('success-msg');
+    msg.style.display = 'block';
+    setTimeout(() => { msg.style.display = 'none'; }, 5000);
+  }
+
+  // ---- Toast melding ----
+  function showToast(text) {
+    const toast = document.getElementById('toast');
+    toast.textContent = text;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 3000);
+  }
+</script>
+
+</body>
+</html>
